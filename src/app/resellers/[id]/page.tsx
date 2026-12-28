@@ -87,7 +87,7 @@ export default async function ResellerDetailPage({ params }: { params: Promise<{
             {chartPoints.length === 0 ? (
               <p className="text-[12.5px] text-ink-faint">Belum ada order tercatat.</p>
             ) : (
-              <LineChart points={chartPoints} formatValue={(v) => fmtRp(v)} />
+              <LineChart points={chartPoints} format="currency" />
             )}
           </Section>
 

@@ -40,7 +40,7 @@ export default async function DashboardPage() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <h3 className="mb-3 text-[14px] font-semibold">Tren Omset (12 bulan terakhir)</h3>
-          <LineChart points={summary.monthlyRevenue} formatValue={(v) => fmtRp(v)} />
+          <LineChart points={summary.monthlyRevenue} format="currency" />
         </Card>
         <Card>
           <h3 className="mb-3 text-[14px] font-semibold">Reseller Aktif per Bulan</h3>
