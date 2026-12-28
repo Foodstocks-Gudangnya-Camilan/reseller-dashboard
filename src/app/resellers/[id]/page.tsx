@@ -3,6 +3,7 @@ import { getResellerDetail } from "@/lib/queries";
 import { fmtRp, fmtDate, monthKey, monthLabel } from "@/lib/format";
 import { AppTopbar, Badge, Empty, LinkButton, Section } from "@/components/ui";
 import LineChart from "@/components/LineChart";
+import { PrintButton } from "@/components/PrintButton";
 import { updateResellerAction } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -33,16 +34,23 @@ export default async function ResellerDetailPage({ params }: { params: Promise<{
         subtitle={`Total omset ${fmtRp(totalOmset)}`}
         actions={
           <>
-            <LinkButton href="/resellers">← Daftar Reseller</LinkButton>
-            <LinkButton href={`/resellers/${id}/orders/new`} variant="primary">
+            <LinkButton href="/resellers" className="print:hidden">
+              ← Daftar Reseller
+            </LinkButton>
+            <LinkButton href={`/resellers/${id}/orders/new`} variant="primary" className="print:hidden">
               + Tambah Order
             </LinkButton>
+            <PrintButton />
           </>
         }
       />
 
+      <p className="mb-4 hidden text-[11px] text-ink-faint print:block">
+        Dicetak {new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
+      </p>
+
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 print:hidden">
           <Section title="Info Reseller">
             <form action={updateAction} className="space-y-3">
               <div>
@@ -74,7 +82,7 @@ export default async function ResellerDetailPage({ params }: { params: Promise<{
           </Section>
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 print:col-span-3">
           <Section title="Tren Omset Bulanan">
             {chartPoints.length === 0 ? (
               <p className="text-[12.5px] text-ink-faint">Belum ada order tercatat.</p>
