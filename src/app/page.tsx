@@ -17,6 +17,7 @@ export default async function DashboardPage() {
         subtitle="Ringkasan reseller & omset Foodstocks"
         actions={
           <>
+            <LinkButton href="/jubelio-sync">🔄 Sync Jubelio</LinkButton>
             <LinkButton href="/resellers" variant="primary">
               👥 Daftar Reseller
             </LinkButton>

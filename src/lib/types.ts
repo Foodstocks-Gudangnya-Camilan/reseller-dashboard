@@ -6,6 +6,8 @@ export type Reseller = {
   phone: string | null;
   notes: string | null;
   status: ResellerStatus;
+  jubelio_customer_id: string | null;
+  jubelio_customer_name: string | null;
   created_at: string;
 };
 
@@ -14,7 +16,15 @@ export type Order = {
   reseller_id: string;
   order_date: string;
   amount: number;
-  products: string[] | null;
   note: string | null;
+  jubelio_order_id: string | null;
+  created_at: string;
+};
+
+export type OrderItem = {
+  id: string;
+  order_id: string;
+  product_name: string;
+  qty: number;
   created_at: string;
 };

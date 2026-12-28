@@ -103,10 +103,12 @@ export default async function ResellerDetailPage({ params }: { params: Promise<{
                         <td className="px-3 py-2">{fmtDate(o.order_date)}</td>
                         <td className="px-3 py-2 font-medium">{fmtRp(Number(o.amount))}</td>
                         <td className="px-3 py-2">
-                          {o.products && o.products.length > 0 ? (
+                          {o.items.length > 0 ? (
                             <div className="flex flex-wrap gap-1">
-                              {o.products.map((p, i) => (
-                                <Badge key={i}>{p}</Badge>
+                              {o.items.map((item) => (
+                                <Badge key={item.id}>
+                                  {item.product_name} ×{item.qty}
+                                </Badge>
                               ))}
                             </div>
                           ) : (

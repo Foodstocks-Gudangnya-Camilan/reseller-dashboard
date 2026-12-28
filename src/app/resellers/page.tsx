@@ -24,6 +24,7 @@ export default async function ResellersPage({
         actions={
           <>
             <LinkButton href="/">← Dashboard</LinkButton>
+            <LinkButton href="/jubelio-sync">🔄 Sync Jubelio</LinkButton>
             <LinkButton href="/resellers/new" variant="primary">
               + Tambah Reseller
             </LinkButton>

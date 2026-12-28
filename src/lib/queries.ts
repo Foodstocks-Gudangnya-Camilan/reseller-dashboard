@@ -1,6 +1,8 @@
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { monthKey, monthLabel } from "@/lib/format";
-import type { Order, Reseller } from "@/lib/types";
+import type { Order, OrderItem, Reseller } from "@/lib/types";
+
+export type OrderWithItems = Order & { items: OrderItem[] };
 
 export type ResellerSummary = {
   id: string;
@@ -60,7 +62,7 @@ export async function listResellerSummaries(): Promise<ResellerSummary[]> {
   });
 }
 
-export async function getResellerDetail(id: string): Promise<{ reseller: Reseller; orders: Order[] } | null> {
+export async function getResellerDetail(id: string): Promise<{ reseller: Reseller; orders: OrderWithItems[] } | null> {
   const sb = supabaseAdmin();
   const { data: reseller, error: resellerError } = await sb.from("resellers").select("*").eq("id", id).maybeSingle();
   if (resellerError) throw resellerError;
@@ -73,7 +75,25 @@ export async function getResellerDetail(id: string): Promise<{ reseller: Reselle
     .order("order_date", { ascending: false });
   if (ordersError) throw ordersError;
 
-  return { reseller: reseller as Reseller, orders: (orders ?? []) as Order[] };
+  const orderIds = (orders ?? []).map((o) => o.id);
+  const { data: items, error: itemsError } = orderIds.length
+    ? await sb.from("order_items").select("*").in("order_id", orderIds)
+    : { data: [] as OrderItem[], error: null };
+  if (itemsError) throw itemsError;
+
+  const itemsByOrder = new Map<string, OrderItem[]>();
+  for (const item of (items ?? []) as OrderItem[]) {
+    const list = itemsByOrder.get(item.order_id) ?? [];
+    list.push(item);
+    itemsByOrder.set(item.order_id, list);
+  }
+
+  const ordersWithItems: OrderWithItems[] = (orders ?? []).map((o) => ({
+    ...(o as Order),
+    items: itemsByOrder.get(o.id) ?? [],
+  }));
+
+  return { reseller: reseller as Reseller, orders: ordersWithItems };
 }
 
 function last12MonthKeys(): string[] {

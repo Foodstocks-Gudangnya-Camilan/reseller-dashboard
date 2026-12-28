@@ -1,7 +1,7 @@
 // Seed sekali-jalan: import data historis dari "Foodstocks Reseller CRM"
 // (Google Sheets 2026) ke tabel resellers & orders. Tiap bulan yang ada
 // angkanya jadi satu baris `orders` (order_date = tanggal 1 bulan itu,
-// products = null — detail produk diisi bertahap lewat dashboard).
+// detail produk & qty diisi bertahap lewat dashboard, lewat tabel order_items).
 //
 // Jalankan: npm run db:seed
 
@@ -160,7 +160,6 @@ async function main() {
       reseller_id: resellerId,
       order_date: `${YEAR}-${String(month).padStart(2, "0")}-01`,
       amount,
-      products: null,
       note: "Import rekap bulanan 2026",
     }));
 
